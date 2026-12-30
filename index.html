@@ -88,6 +88,8 @@ function renderCards(){
  const city=document.getElementById("cityFilter").value, room=document.getElementById("roomFilter").value, sort=document.getElementById("sortFilter").value, price=document.getElementById("priceFilter").value, guests=document.getElementById("guestFilter").value;
  if(city==="Подольск") items=items.filter(x=>x.place.includes("Подольск")&&!x.place.includes("Климовск")&&!x.place.includes("Львовский")); else if(city!=="all") items=items.filter(x=>x.place.includes(city));
  if(room!=="all") items=items.filter(x=>x.rooms===room);
+ if(price==="under3500") items=items.filter(x=>x.price<=3500); else if(price==="3500-4500") items=items.filter(x=>x.price>=3500&&x.price<=4500); else if(price==="4500plus") items=items.filter(x=>x.price>=4500);
+ if(guests!=="all") items=items.filter(x=>Number((x.guests.match(/\d+/)||[0])[0])<=Number(guests));
  if(sort==="asc") items.sort((a,b)=>(a.price||0)-(b.price||0));
  if(sort==="desc") items.sort((a,b)=>(b.price||0)-(a.price||0));
  document.getElementById("resultCount").textContent=items.length+" вариантов";
