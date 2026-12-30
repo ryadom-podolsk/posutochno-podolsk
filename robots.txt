@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ryadom-podolsk.github.io/posutochno-podolsk/sitemap.xml
