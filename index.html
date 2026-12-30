@@ -89,7 +89,7 @@ const photos = [
 const cardsRoot=document.getElementById("cards");
 let favoriteIds=[];try{favoriteIds=JSON.parse(localStorage.getItem("posutochnoFavorites")||"[]");if(!Array.isArray(favoriteIds))favoriteIds=[];}catch(e){favoriteIds=[];}
 let favoritesOnly=false;
-function saveFavorites(){try{localStorage.setItem("posutochnoFavorites",JSON.stringify(favoriteIds));}catch(e){}const count=document.getElementById("favoriteCount");if(count)count.textContent=favoriteIds.length;}
+function saveFavorites(){try{localStorage.setItem("posutochnoFavorites",JSON.stringify(favoriteIds));}catch(e){}const count=document.getElementById("favoriteCount");if(count)count.textContent=favoriteIds.length;const favButton=document.getElementById("favoritesOnly");if(favButton)favButton.textContent=(favoritesOnly?"♥":"♡")+" Избранное "+favoriteIds.length;}
 saveFavorites();
 function renderCards(){
  let items=listings.map((x,i)=>({...x,_i:i}));
