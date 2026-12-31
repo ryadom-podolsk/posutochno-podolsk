@@ -841,13 +841,13 @@ const photos = [
  "https://images.pexels.com/photos/6436795/pexels-photo-6436795.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1",
  "https://images.pexels.com/photos/7031720/pexels-photo-7031720.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1"
 ];
-const cardsRoot=document.getElementById("cards");
+const cardsRoot=document.getElementById("cards");\nlet liveListings=[];
 let favoriteIds=[];try{favoriteIds=JSON.parse(localStorage.getItem("posutochnoFavorites")||"[]");if(!Array.isArray(favoriteIds))favoriteIds=[];}catch(e){favoriteIds=[];}
 let favoritesOnly=false;
 function saveFavorites(){try{localStorage.setItem("posutochnoFavorites",JSON.stringify(favoriteIds));}catch(e){}const count=document.getElementById("favoriteCount");if(count)count.textContent=favoriteIds.length;const favButton=document.getElementById("favoritesOnly");if(favButton)favButton.textContent=(favoritesOnly?"♥":"♡")+" Избранное "+favoriteIds.length;}
 saveFavorites();
 function renderCards(){
- let items=listings.map((x,i)=>({...x,_i:i}));
+ let items=[...liveListings,...listings].map((x,i)=>({...x,_i:i}));
  const city=document.getElementById("cityFilter").value, room=document.getElementById("roomFilter").value, sort=document.getElementById("sortFilter").value, price=document.getElementById("priceFilter").value, guests=document.getElementById("guestFilter").value;
  if(city==="Подольск") items=items.filter(x=>x.place.includes("Подольск")&&!x.place.includes("Климовск")&&!x.place.includes("Львовский")); else if(city!=="all") items=items.filter(x=>x.place.includes(city));
  if(room!=="all") items=items.filter(x=>x.rooms===room);
@@ -859,10 +859,21 @@ function renderCards(){
  document.getElementById("resultCount").textContent=items.length+" вариантов";
  document.getElementById("emptyState").hidden=items.length!==0;
  cardsRoot.innerHTML=items.map(x=>{
-  const image=x.real?"":'<img src="'+photos[x.photo]+'" alt="Иллюстрация интерьера — не фото объекта" loading="lazy">';
-  return '<article class="card"><div class="photo">'+image+'<span class="photo-label">ФОТО — ИЛЛЮСТРАЦИЯ</span><button class="favorite-btn '+(favoriteIds.includes(x._i)?'active':'')+'" type="button" data-favorite="'+x._i+'" aria-label="Добавить или убрать из избранного" aria-pressed="'+favoriteIds.includes(x._i)+'">♥</button></div><div class="cardbody"><h3>'+x.title+'</h3><div class="location">'+x.place+'</div><div class="price">'+(x.price?x.price.toLocaleString("ru-RU")+' ₽':'Цена по запросу')+' <small>/ сутки · пример</small></div><div class="specs"><span class="spec">'+x.area+'</span><span class="spec">'+x.rooms+'</span><span class="spec">'+x.guests+'</span></div><span class="status">Демонстрация · не бронируется</span><p>'+x.desc+'</p><button class="detail-button" type="button" data-details="'+x._i+'">Подробнее о квартире</button></div></article>';
+  const image=x.real?(x.photos||[]).length?'<img src="'+x.photos[0]+'" alt="Фотография квартиры от собственника" loading="lazy">':'<div class="photo-placeholder">Фото уточняются</div>':'<img src="'+photos[x.photo]+'" alt="Иллюстрация интерьера — не фото объекта" loading="lazy">';
+  const contact=x.real?'<a class="detail-button" href="tel:'+String(x.phone||"").replace(/[^+\\d]/g,"")+'">Связаться с владельцем</a>':'<button class="detail-button" type="button" data-details="'+x._i+'">Подробнее о квартире</button>';
+  return '<article class="card"><div class="photo">'+image+'<span class="photo-label">'+(x.real?'ОБЪЯВЛЕНИЕ ПРОВЕРЕНО':'ФОТО — ИЛЛЮСТРАЦИЯ')+'</span><button class="favorite-btn '+(favoriteIds.includes(x._i)?'active':'')+'" type="button" data-favorite="'+x._i+'" aria-label="Добавить или убрать из избранного" aria-pressed="'+favoriteIds.includes(x._i)+'">♥</button></div><div class="cardbody"><h3>'+x.title+'</h3><div class="location">'+x.place+'</div><div class="price">'+(x.price?Number(x.price).toLocaleString("ru-RU")+' ₽':'Цена по запросу')+' <small>/ сутки'+(x.real?'':' · пример')+'</small></div><div class="specs"><span class="spec">'+x.area+'</span><span class="spec">'+x.rooms+'</span><span class="spec">'+x.guests+'</span></div><span class="status">'+(x.real?'Объявление от собственника':'Демонстрация · не бронируется')+'</span><p>'+x.desc+'</p>'+contact+'</div></article>';
  }).join("");
 }
+async function loadPublishedListings(){
+ try{
+  const response=await fetch("https://abwqkyvlcdnbpaslghma.supabase.co/functions/v1/public-rental-listings");
+  if(!response.ok)throw new Error("HTTP "+response.status);
+  const payload=await response.json();
+  liveListings=(payload.listings||[]).map(row=>({real:true,title:row.rooms===0?"Студия":row.rooms+"-комнатная квартира",place:row.city+" · "+row.address,area:"Площадь уточняется",rooms:row.rooms===0?"Студия":row.rooms+" комн.",guests:"До "+row.guest_capacity+" гостей",price:Number(row.nightly_price),phone:row.phone,photos:row.photos||[],desc:row.description||"Объявление проверено администратором.",id:row.id}));
+  renderCards();
+ }catch(error){console.warn("Published rentals could not be loaded",error);}
+}
+loadPublishedListings();
 ["cityFilter","roomFilter","priceFilter","guestFilter","sortFilter"].forEach(id=>document.getElementById(id).addEventListener("change",renderCards));
 document.getElementById("resetFilters").addEventListener("click",()=>{document.getElementById("cityFilter").value="all";document.getElementById("roomFilter").value="all";document.getElementById("sortFilter").value="default";document.getElementById("priceFilter").value="all";document.getElementById("guestFilter").value="all";renderCards();});
 let activeGallery=[],activeGalleryIndex=0;
