@@ -945,7 +945,7 @@ ownerPhotos.addEventListener("change", function(){
   img.src=url;img.alt="Предпросмотр: "+file.name;caption.textContent=file.name;
   figure.append(img,caption);photoPreview.append(figure);
  });
- hint.textContent=files.length?("Выбрано фотографий: "+files.length+" из 5. Проверьте снимки ниже; после открытия MAX прикрепите эти файлы вручную."):"Добавьте до 5 фотографий в формате JPG, PNG или WebP.";
+ hint.textContent=files.length?("Выбрано фотографий: "+files.length+" из 5. Проверьте снимки ниже; фотографии отправятся вместе с заявкой."):"Добавьте до 5 фотографий в формате JPG, PNG или WebP.";
 });
 document.getElementById("ownerForm").addEventListener("submit", async function(e){
  e.preventDefault();
