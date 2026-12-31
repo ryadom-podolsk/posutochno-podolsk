@@ -847,7 +847,7 @@ let favoritesOnly=false;
 function saveFavorites(){try{localStorage.setItem("posutochnoFavorites",JSON.stringify(favoriteIds));}catch(e){}const count=document.getElementById("favoriteCount");if(count)count.textContent=favoriteIds.length;const favButton=document.getElementById("favoritesOnly");if(favButton)favButton.textContent=(favoritesOnly?"♥":"♡")+" Избранное "+favoriteIds.length;}
 saveFavorites();
 function renderCards(){
- let items=[...liveListings,...listings].map((x,i)=>({...x,_i:i}));
+ let items=[...liveListings.map((x,i)=>({...x,_i:10000+i})),...listings.map((x,i)=>({...x,_i:i}))];
  const city=document.getElementById("cityFilter").value, room=document.getElementById("roomFilter").value, sort=document.getElementById("sortFilter").value, price=document.getElementById("priceFilter").value, guests=document.getElementById("guestFilter").value;
  if(city==="Подольск") items=items.filter(x=>x.place.includes("Подольск")&&!x.place.includes("Климовск")&&!x.place.includes("Львовский")); else if(city!=="all") items=items.filter(x=>x.place.includes(city));
  if(room!=="all") items=items.filter(x=>x.rooms===room);
