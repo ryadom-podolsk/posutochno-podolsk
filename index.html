@@ -788,11 +788,11 @@ header .brand>div:last-child{min-width:0}
 <label>Сколько гостей помещается<input name="guests" required type="number" min="1" max="30" placeholder="Например, 3"></label>
 <label>Связь с гостями<select name="contact"><option>Телефон</option><option>MAX</option><option>Телефон и MAX</option></select></label>
 <label class="wide">Краткое описание<textarea name="description" rows="3" placeholder="Что есть в квартире, условия заселения, удобства"></textarea></label>
-<label class="wide photo-upload">Фотографии квартиры <input name="photos" id="ownerPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint"><small id="photoHint">Добавьте до 5 фотографий. Перед отправкой можно проверить выбранные снимки ниже; в MAX их нужно будет прикрепить вручную.</small><div id="photoPreview" class="photo-preview" aria-live="polite"></div><span class="photo-limit">До 5 фото · JPG, PNG или WebP · до 8 МБ каждое</span></label>
+<label class="wide photo-upload">Фотографии квартиры <input name="photos" id="ownerPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint"><small id="photoHint">Добавьте до 5 фотографий. Они будут загружены вместе с заявкой и останутся закрытыми до проверки.</small><div id="photoPreview" class="photo-preview" aria-live="polite"></div><span class="photo-limit">До 5 фото · JPG, PNG или WebP · до 8 МБ каждое</span></label>
 </div>
 <label class="consent"><input type="checkbox" name="consent" required><span>Я собственник квартиры или уполномочен размещать объявление и согласен передать эти данные для проверки и публикации.</span></label>
 <button class="submit-owner" type="submit">Отправить заявку на проверку <span>→</span></button>
-<p class="form-note" id="formNote">Заявка будет сохранена для проверки администратором. Фотографии пока не загружаются — их нужно будет передать отдельно. Объявление не появится на сайте без проверки.</p>
+<p class="form-note" id="formNote">Заявка и фотографии отправляются администратору на закрытую проверку. Объявление не появится на сайте без проверки.</p>
 </form>
 </section>
 </main><footer><div class="wrap foot"><b>ПОСУТОЧНО ПОДОЛЬСК</b><span>Каталог посуточной аренды · Прямой контакт с владельцами</span></div></footer>
@@ -924,52 +924,30 @@ ownerPhotos.addEventListener("change", function(){
   img.src=url;img.alt="Предпросмотр: "+file.name;caption.textContent=file.name;
   figure.append(img,caption);photoPreview.append(figure);
  });
- hint.textContent=files.length?("Выбрано фотографий: "+files.length+" из 5. Проверьте снимки ниже; после открытия MAX прикрепите эти файлы вручную."):"Добавьте до 5 фотографий в формате JPG, PNG или WebP.";
+ hint.textContent=files.length?("Выбрано фотографий: "+files.length+" из 5. Они будут загружены вместе с заявкой."):"Добавьте до 5 фотографий в формате JPG, PNG или WebP.";
 });
 document.getElementById("ownerForm").addEventListener("submit", async function(e){
  e.preventDefault();
  const selectedPhotos=Array.from(ownerPhotos.files);
  const note=document.getElementById("formNote");
  if(selectedPhotos.length>5){note.textContent="Можно добавить не больше 5 фотографий.";return;}
- if(selectedPhotos.some(file=>!["image/jpeg","image/png","image/webp"].includes(file.type))){note.textContent="Поддерживаются только JPG, PNG и WebP.";return;}
- const f=new FormData(this);
- const roomValue=String(f.get("rooms")||"");
- const rooms=roomValue==="Студия"?0:(roomValue.startsWith("4")?4:Number((roomValue.match(/\d+/)||[])[0]||0));
- const contactValue=String(f.get("contact")||"Телефон");
- const contact=contactValue==="MAX"?"max":(contactValue==="Телефон и MAX"?"max":"phone");
- const payload={
-  owner_name:String(f.get("name")||"").trim(),
-  phone:String(f.get("phone")||"").trim(),
-  city:String(f.get("district")||"").trim(),
-  address:String(f.get("address")||"").trim(),
-  rooms,
-  nightly_price:Number(f.get("price")),
-  guest_capacity:Number(f.get("guests")),
-  contact_method:contact,
-  description:String(f.get("description")||"").trim()||null,
-  photo_names:selectedPhotos.map(file=>file.name),
-  status:"pending"
- };
+ if(selectedPhotos.some(file=>!["image/jpeg","image/png","image/webp"].includes(file.type)||file.size>8*1024*1024)){note.textContent="Фото должны быть JPG, PNG или WebP, до 8 МБ каждое.";return;}
  const submit=this.querySelector('button[type="submit"]');
  submit.disabled=true;submit.textContent="Отправляем заявку…";
- note.textContent="Сохраняем заявку для проверки. Пожалуйста, не закрывайте страницу.";
+ note.textContent="Сохраняем заявку и фотографии для проверки. Пожалуйста, не закрывайте страницу.";
  try{
-  const response=await fetch("https://abwqkyvlcdnbpaslghma.supabase.co/rest/v1/rental_inquiries",{
+  const response=await fetch("https://abwqkyvlcdnbpaslghma.supabase.co/functions/v1/submit-rental-inquiry",{
    method:"POST",
-   headers:{
-    "Content-Type":"application/json",
-    "apikey":"sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS",
-    "Authorization":"Bearer sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS",
-    "Prefer":"return=minimal"
-   },
-   body:JSON.stringify(payload)
+   body:new FormData(this)
   });
-  if(!response.ok){const detail=await response.text();throw new Error("HTTP "+response.status+" "+detail);}
-  note.textContent="Заявка принята и сохранена для проверки. Фотографии пока не переданы — администратор свяжется с вами по указанному телефону. Публикация возможна только после проверки.";
+  let result={};
+  try{result=await response.json();}catch(_){}
+  if(!response.ok)throw new Error(result.error||("HTTP "+response.status));
+  note.textContent="Заявка и фотографии сохранены для проверки. Администратор свяжется с вами по указанному телефону. Публикация возможна только после проверки.";
   this.reset();clearPhotoPreviews();document.getElementById("photoHint").textContent="Добавьте до 5 фотографий в формате JPG, PNG или WebP.";
  }catch(error){
   console.error("Rental inquiry submission failed",error);
-  note.textContent="Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз немного позже.";
+  note.textContent=error.message||"Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз немного позже.";
  }finally{
   submit.disabled=false;submit.innerHTML='Отправить заявку на проверку <span>→</span>';
  }
