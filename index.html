@@ -73,6 +73,48 @@ footer{background:#172831;color:#e8ecec}.foot{color:#bdc8ca}
 @media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{padding:52px 0 42px}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}header{height:66px}.hero{padding:42px 0 34px}.hero h1{font-size:39px}.hero p{font-size:13px}.search{border-radius:15px}.search button{background:#c46b4f}.grid{grid-template-columns:1fr 1fr;gap:11px}.photo{height:145px}.cardbody{padding:12px}.cardbody h3{font-size:13px;min-height:36px}.price{font-size:18px}.spec{font-size:8px;padding:5px 7px}.status{font-size:8px;padding:5px 7px}.cardbody p{font-size:10px}.heading h2{font-size:23px}.bottom{padding:22px}.owner-intro{padding:23px}.owner-intro h2{font-size:27px}.owner-form{padding:17px}}
 
+
+/* Цветовая палитра: свежий городской стиль — молочный, изумрудный и лайм */
+:root{--ink:#172b27;--muted:#71817b;--purple:#087f68;--purple2:#19a184;--lav:#e7f4ef;--paper:#ffffff;--line:#dce9e3;--bg:#f3f8f5}
+body{background:#f3f8f5;color:#172b27}
+header{background:#ffffff;border-bottom:1px solid #dce9e3;box-shadow:0 3px 18px #123c2d0b}
+.logo{background:linear-gradient(135deg,#087f68,#22a987);box-shadow:0 7px 17px #087f6830}
+.nav a{background:#087f68;color:#fff}
+.hero{background:radial-gradient(ellipse at 85% 15%,#286c5d 0,#174d43 36%,#10382f 78%);color:#fff}
+.eyebrow{color:#8ee0bd}
+.hero p{color:#d1e5dc}
+.tag{background:#ffffff12;border:1px solid #ffffff2b;color:#e3f5ec}
+.search{background:#fff;border-color:#ffffff30;box-shadow:0 20px 55px #06251d35}
+.search button{background:#087f68}
+.card,.owner-form,.filters{background:#fff;border-color:#dce9e3}
+.photo{background:#e5eee9}
+.photo-label{color:#087f68;background:#fffffff2;border-color:#dce9e3}
+.price{color:#087f68}
+.spec{background:#edf5f1;color:#50665d}
+.status{background:#fff5d9;color:#85651c;border-color:#f1e4b7}
+.detail-button,.cardbody a{background:#087f68;color:#fff}
+.detail-button:hover,.cardbody a:hover{background:#075e50}
+.filters select,.owner-form input:not([type=checkbox]),.owner-form select,.owner-form textarea{background:#fbfdfc;border-color:#dce9e3}
+.filters button,.fav-toggle{background:#e7f4ef;color:#087f68;border-color:#cfe7dc}
+.bottom{background:linear-gradient(120deg,#10382f,#176b58)}
+.bottom p{color:#d1e5dc}.bottom a{background:#b9efcf;color:#104536}
+.owner-intro{background:linear-gradient(145deg,#10382f,#20745e)}
+.owner-intro .eyebrow{color:#8ee0bd}
+.owner-steps b{background:#b9efcf;color:#104536}
+.photo-upload{background:#f7fbf8;border-color:#b9d9c9}
+.photo-limit{background:#e7f4ef;color:#087f68}
+.submit-owner{background:#087f68}
+.consent input{accent-color:#087f68}
+.modal-panel{background:#fff}.modal-price{color:#087f68}
+.amenities span{background:#edf5f1;color:#456359}
+.conditions div{background:#f7faf8;border-color:#dce9e3}
+.calendar-demo{border-color:#dce9e3}
+.calendar-days .day{border-color:#dce9e3}
+.calendar-days .chosen{background:#087f68;border-color:#087f68}
+.gallery-thumb.selected{border-color:#087f68}
+footer{background:#10382f;color:#e4f2eb}.foot{color:#c3d9ce}
+@media(max-width:560px){.hero{background:radial-gradient(ellipse at 90% 0%,#286c5d 0,#174d43 50%,#10382f 100%)}}
+
 </style></head><body>
 <header><div class="wrap nav"><div class="brand"><div class="logo">⌂</div><div>ПОСУТОЧНО <span style="color:#8650aa">ПОДОЛЬСК</span></div></div><a href="#owners">Разместить квартиру ↗</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">Жильё напрямую от собственников</div><h1>Квартиры посуточно<br>в Подольске</h1><p>Выбирайте жильё, изучайте объявления и связывайтесь с владельцами напрямую. Без посредников.</p><div class="hero-tags"><span class="tag">Подольск</span><span class="tag">Климовск</span><span class="tag">От собственников</span></div><div class="search"><div class="field">Город<b>Подольск и рядом</b></div><label class="date-field">Заезд<input id="checkIn" type="date" aria-label="Дата заезда"></label><label class="date-field">Выезд<input id="checkOut" type="date" aria-label="Дата выезда"></label><button id="searchDates" type="button">Подобрать даты</button><p class="date-feedback" id="dateFeedback" role="status" aria-live="polite">Выберите даты поездки — наличие жилья уточняется у владельца.</p></div></div></section>
