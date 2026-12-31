@@ -952,9 +952,27 @@ document.getElementById("ownerForm").addEventListener("submit", async function(e
  const selectedPhotos=Array.from(ownerPhotos.files);
  if(selectedPhotos.length>5){document.getElementById("formNote").textContent="Можно отправить не больше 5 фотографий.";return;}
  if(selectedPhotos.some(file=>!["image/jpeg","image/png","image/webp"].includes(file.type))){document.getElementById("formNote").textContent="Пожалуйста, выберите фото в формате JPG, PNG или WebP.";return;}
- const f=new FormData(this);const photos=selectedPhotos.length;
- const msg=["Заявка на размещение квартиры на сайте «Посуточно Подольск»","Имя: "+f.get("name"),"Телефон: "+f.get("phone"),"Город/район: "+f.get("district"),"Адрес: "+f.get("address"),"Комнаты: "+f.get("rooms"),"Цена за сутки: "+f.get("price")+" ₽","Гостей: "+f.get("guests"),"Связь: "+f.get("contact"),"Описание: "+(f.get("description")||"не указано"),"Фотографий выбрано: "+photos,"Названия файлов: "+(selectedPhotos.map(file=>file.name).join(", ")||"не добавлены"),"Подтверждаю, что имею право размещать это объявление."].join("\n");
- const note=document.getElementById("formNote");try{await navigator.clipboard.writeText(msg);note.textContent="Текст заявки скопирован. Вставьте его в открывшемся MAX и отправьте. Фотографии прикрепите отдельно.";window.open("https://max.ru/se1000001057_bot","_blank","noopener");}catch(err){note.textContent="Не удалось автоматически скопировать заявку. Скопируйте данные из формы и отправьте их через MAX.";window.open("https://max.ru/se1000001057_bot","_blank","noopener");}
+ const note=document.getElementById("formNote");
+ const submitButton=this.querySelector('button[type="submit"]');
+ const originalButtonText=submitButton?submitButton.textContent:"Отправить заявку";
+ const f=new FormData(this);
+ if(submitButton){submitButton.disabled=true;submitButton.textContent="Отправляем заявку…";}
+ note.textContent="Сохраняем заявку и фотографии. Не закрывайте страницу.";
+ try{
+  const response=await fetch("https://abwqkyvlcdnbpaslghma.supabase.co/functions/v1/submit-rental-inquiry",{
+   method:"POST",
+   headers:{"apikey":"sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS"},
+   body:f
+  });
+  let result={};try{result=await response.json();}catch(_){}
+  if(!response.ok||!result.ok)throw new Error(result.error||"Не удалось отправить заявку. Попробуйте ещё раз.");
+  note.textContent="Заявка и фотографии успешно отправлены на проверку. После проверки мы свяжемся с вами.";
+  this.reset();clearPhotoPreviews();document.getElementById("photoHint").textContent="Добавьте до 5 фотографий в формате JPG, PNG или WebP.";
+ }catch(error){
+  note.textContent=error&&error.message?error.message:"Не удалось отправить заявку. Проверьте подключение к интернету и попробуйте ещё раз.";
+ }finally{
+  if(submitButton){submitButton.disabled=false;submitButton.textContent=originalButtonText;}
+ }
 });
 
 const menuToggle=document.getElementById("menuToggle");
