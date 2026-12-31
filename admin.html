@@ -39,10 +39,16 @@ async function load(){
   }
   card.querySelectorAll("[data-action]").forEach(button=>button.addEventListener("click",async()=>{
    button.disabled=true;const result=card.querySelector("[data-result]");
-   const {error:updateError}=await supabase.from("rental_inquiries").update({status:button.dataset.action,admin_note:card.querySelector("[data-note]").value.trim()||null}).eq("id",row.id);
+   const nextStatus=button.dataset.action;
+   const note=card.querySelector("[data-note]").value.trim()||null;
+   if(nextStatus==="approved"){
+    const {error:publishError}=await supabase.from("rental_listings").insert({inquiry_id:row.id,owner_name:row.owner_name,phone:row.phone,city:row.city,address:row.address,rooms:row.rooms,nightly_price:row.nightly_price,guest_capacity:row.guest_capacity,description:row.description,photo_paths:row.photo_names||[],published:true});
+    if(publishError){button.disabled=false;result.textContent=publishError.code==="23505"?"Эта заявка уже опубликована.":"Не удалось опубликовать: "+publishError.message;return;}
+   }
+   const {error:updateError}=await supabase.from("rental_inquiries").update({status:nextStatus,admin_note:note}).eq("id",row.id);
    button.disabled=false;
-   if(updateError){result.textContent="Не удалось сохранить: "+updateError.message;return;}
-   result.textContent="Статус сохранён.";load();
+   if(updateError){result.textContent="Объявление сохранено, но статус заявки не обновлён: "+updateError.message;return;}
+   result.textContent=nextStatus==="approved"?"Объявление опубликовано на сайте.":"Статус сохранён.";load();
   }));
   list.append(card);
  }
