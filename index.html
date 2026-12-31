@@ -681,6 +681,91 @@ header .header-actions{margin-left:18px!important}
  .hero-visual{height:145px!important}
 }
 
+
+/* Mobile stability and responsive overflow audit */
+html{max-width:100%;overflow-x:clip;scroll-padding-top:82px}
+body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,iframe{max-width:100%}
+img{height:auto}
+.wrap{width:min(1160px,calc(100% - 36px));min-width:0}
+main,.hero,.owner-section,.filters,.grid,.how-it-works{min-width:0;max-width:100%}
+.hero-layout>* , .owner-section>* , .how-step>*{min-width:0}
+p,h1,h2,h3,label,button,a,span{overflow-wrap:anywhere}
+header{width:100%;max-width:100%;z-index:90}
+header .nav{min-width:0}
+header .brand{min-width:0;max-width:calc(100% - 180px)}
+header .brand>div:last-child{min-width:0}
+.desktop-menu{min-width:0}
+.header-actions{flex-shrink:0}
+.filters{align-items:stretch}
+.filters label{min-width:min(125px,100%);min-width:0}
+.filters select{width:100%;max-width:100%;min-width:0}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card{min-width:0;max-width:100%}
+.photo img,.hero-visual img,.modal-photo img,.gallery-main>img{display:block;width:100%;max-width:100%;height:100%;object-fit:cover}
+.cardbody,.modal-copy,.owner-form{min-width:0;overflow-wrap:anywhere}
+.how-it-works{grid-template-columns:repeat(3,minmax(0,1fr))}
+.owner-section{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr)}
+.owner-intro{position:static}
+.form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.form-grid>*{min-width:0}
+.owner-form input,.owner-form select,.owner-form textarea{max-width:100%;min-width:0}
+.gallery-thumbs{max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+.modal{padding:12px}
+.modal-panel{width:min(760px,100%);max-width:100%;min-width:0}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .owner-section{grid-template-columns:1fr}
+ .owner-intro{position:static}
+}
+@media(max-width:760px){
+ html{scroll-padding-top:72px}
+ .wrap{width:calc(100% - 28px)}
+ header .nav{gap:8px!important}
+ header .brand{max-width:calc(100% - 150px)!important;flex:0 1 auto}
+ .header-actions{gap:7px!important}
+ .header-cta{max-width:118px;white-space:normal;text-align:center;line-height:1.15}
+ .menu-toggle{flex:0 0 40px}
+ .hero-layout{grid-template-columns:minmax(0,1fr)!important}
+ .search{width:100%;max-width:100%;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+ .search>*{min-width:0}
+ .search .field,.search .date-field{width:100%;min-width:0}
+ .search button{width:100%;max-width:100%;white-space:normal}
+ .filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;padding:11px}
+ .filters label{min-width:0;width:100%}
+ .filters button{min-width:0;white-space:normal;padding:10px 8px}
+ .how-it-works{grid-template-columns:minmax(0,1fr)!important}
+ .how-step{min-width:0}
+ .owner-section{grid-template-columns:minmax(0,1fr);gap:14px}
+ .owner-intro,.owner-form{width:100%;min-width:0}
+ .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .modal{align-items:flex-start;overflow-y:auto}
+ .modal-panel{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
+ .gallery-main{height:clamp(190px,58vw,320px)}
+ .bottom,.foot{min-width:0;max-width:100%;flex-wrap:wrap}
+}
+@media(max-width:390px){
+ .wrap{width:calc(100% - 24px)}
+ header .brand{max-width:calc(100% - 142px)!important;gap:7px!important}
+ header .brand>div:last-child{font-size:12px!important}
+ header .brand span{font-size:8px!important;letter-spacing:.13em!important}
+ header .brand .logo{width:33px!important;height:33px!important;flex-basis:33px!important}
+ .header-cta{max-width:94px!important;padding:7px 8px!important;font-size:8px!important}
+ .menu-toggle{width:36px!important;height:36px!important;flex-basis:36px!important}
+ .hero h1{font-size:clamp(30px,9vw,35px)!important}
+ .grid{grid-template-columns:minmax(0,1fr)!important}
+ .photo{height:210px!important}
+ .filters{grid-template-columns:minmax(0,1fr)}
+ .form-grid{grid-template-columns:minmax(0,1fr)}
+ .search{grid-template-columns:minmax(0,1fr)!important}
+ .search .field,.search .date-field,.search button{grid-column:1!important}
+ .modal-copy{padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Посуточно Подольск — главная"><div class="logo">⌂</div><div>ПОСУТОЧНО <span>ПОДОЛЬСК</span></div></a><nav class="desktop-menu" aria-label="Главная навигация"><a href="#catalog">Квартиры</a><a href="#how">Как это работает</a><a href="#owners">Собственникам</a></nav><div class="header-actions"><a class="header-cta" href="#owners">Сдать квартиру <span aria-hidden="true">↗</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div></div></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div><nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация" aria-hidden="true"><div class="mobile-menu-head"><strong>Меню</strong><button type="button" id="menuClose" aria-label="Закрыть меню">×</button></div><a href="#catalog"><span>01</span>Квартиры</a><a href="#catalog" data-menu-search><span>02</span>Поиск и фильтры</a><a href="#catalog" data-menu-favorites><span>03</span>Избранное <b id="menuFavoriteCount">0</b></a><a href="#how"><span>04</span>Как это работает</a><a href="#owners"><span>05</span>Сдать квартиру</a><p>Посуточно Подольск · Каталог жилья</p></nav>
