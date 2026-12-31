@@ -818,4 +818,5 @@ mobileMenu.querySelectorAll("a").forEach(a=>a.addEventListener("click",e=>{
 }));
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&menuToggle.getAttribute("aria-expanded")==="true"){closeMobileMenu();menuToggle.focus();}});
 
+const menuFavoriteCount=document.getElementById("menuFavoriteCount"),favoriteCountSource=document.getElementById("favoriteCount");if(menuFavoriteCount&&favoriteCountSource){const syncMenuFavorites=()=>menuFavoriteCount.textContent=favoriteCountSource.textContent;syncMenuFavorites();new MutationObserver(syncMenuFavorites).observe(favoriteCountSource,{childList:true,characterData:true,subtree:true});}
 </script></body></html>
