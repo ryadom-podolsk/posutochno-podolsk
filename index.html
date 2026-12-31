@@ -115,6 +115,37 @@ header{background:#ffffff;border-bottom:1px solid #dce9e3;box-shadow:0 3px 18px 
 footer{background:#10382f;color:#e4f2eb}.foot{color:#c3d9ce}
 @media(max-width:560px){.hero{background:radial-gradient(ellipse at 90% 0%,#286c5d 0,#174d43 50%,#10382f 100%)}}
 
+
+/* Переработанная верхняя панель */
+header{height:70px!important;background:#123d35!important;border:0!important;box-shadow:0 5px 22px #092b2426!important}
+header .nav{height:100%;gap:12px}
+header .brand{gap:10px;color:#fff!important;font-size:17px!important;letter-spacing:-.045em}
+header .brand>div:last-child{color:#fff!important;line-height:1.12}
+header .brand span{display:block;color:#a8e3c8!important;font-size:13px!important;letter-spacing:.11em;margin-top:3px}
+header .logo{width:39px!important;height:39px!important;flex:0 0 39px;border-radius:12px!important;background:#d7f0df!important;color:#155343!important;box-shadow:none!important;font-size:22px!important}
+header .nav>a{display:inline-flex;align-items:center;justify-content:center;max-width:155px;min-height:42px;padding:10px 15px!important;border-radius:11px!important;background:#d7f0df!important;color:#16483d!important;font-size:11px!important;font-weight:800;line-height:1.2;text-align:center;box-shadow:none}
+header .nav>a:active{transform:scale(.98)}
+.hero{padding:48px 0 42px!important}
+.hero .eyebrow{font-size:10px;letter-spacing:.15em}
+.hero h1{max-width:700px;font-size:clamp(34px,5vw,56px);line-height:1.08;letter-spacing:-.055em}
+.hero p{max-width:560px;font-size:14px;line-height:1.7}
+.hero-tags{margin-top:19px}
+.search{margin-top:24px;border-radius:15px}
+@media(max-width:560px){
+ header{height:66px!important}
+ header .wrap{width:calc(100% - 24px)}
+ header .brand{font-size:14px!important;gap:8px}
+ header .brand span{font-size:11px!important}
+ header .logo{width:35px!important;height:35px!important;flex-basis:35px;font-size:19px!important;border-radius:11px!important}
+ header .nav>a{max-width:126px;min-height:39px;padding:8px 11px!important;font-size:10px!important;border-radius:10px!important}
+ .hero{padding:35px 0 28px!important}
+ .hero h1{font-size:36px!important}
+ .hero p{font-size:12px;line-height:1.65}
+ .hero-tags{gap:6px;margin-top:15px}
+ .tag{font-size:9px;padding:7px 10px}
+ .search{margin-top:19px}
+}
+
 </style></head><body>
 <header><div class="wrap nav"><div class="brand"><div class="logo">⌂</div><div>ПОСУТОЧНО <span style="color:#8650aa">ПОДОЛЬСК</span></div></div><a href="#owners">Разместить квартиру ↗</a></div></header>
 <section class="hero"><div class="wrap"><div class="eyebrow">Жильё напрямую от собственников</div><h1>Квартиры посуточно<br>в Подольске</h1><p>Выбирайте жильё, изучайте объявления и связывайтесь с владельцами напрямую. Без посредников.</p><div class="hero-tags"><span class="tag">Подольск</span><span class="tag">Климовск</span><span class="tag">От собственников</span></div><div class="search"><div class="field">Город<b>Подольск и рядом</b></div><label class="date-field">Заезд<input id="checkIn" type="date" aria-label="Дата заезда"></label><label class="date-field">Выезд<input id="checkOut" type="date" aria-label="Дата выезда"></label><button id="searchDates" type="button">Подобрать даты</button><p class="date-feedback" id="dateFeedback" role="status" aria-live="polite">Выберите даты поездки — наличие жилья уточняется у владельца.</p></div></div></section>
