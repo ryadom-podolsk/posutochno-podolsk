@@ -399,9 +399,41 @@ footer{background:#142b3b!important}
  .bottom{padding:20px!important}
 }
 
+
+/* Стильный рекламный баннер */
+header{background:#193247!important;border:0!important;box-shadow:none!important}
+header .brand>div:last-child{color:#fff!important}
+header .brand span{color:#a9d2d0!important}
+header .logo{background:#e8f1f1!important;color:#2f7184!important}
+header .nav>a{background:#e47d5d!important;color:#fff!important}
+.hero{background:#193247!important;color:#fff!important;padding:44px 0 34px!important;overflow:hidden}
+.hero:after{border-color:#ffffff18!important;box-shadow:0 0 0 55px #ffffff08,0 0 0 110px #ffffff05!important}
+.hero-layout{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.hero-copy{min-width:0}
+.hero .eyebrow{color:#a9d2d0!important;font-size:10px;letter-spacing:.2em}
+.hero h1{font-size:clamp(38px,5.3vw,64px)!important;line-height:1.02!important;letter-spacing:-.065em!important;color:#fff!important;margin:15px 0!important}
+.hero p{font-size:14px!important;line-height:1.7!important;color:#d3dfe1!important;max-width:470px}
+.hero-tags{margin-top:20px!important}
+.hero .tag{background:#ffffff12!important;border:1px solid #ffffff2c!important;color:#e8f1f1!important}
+.hero-visual{height:310px;position:relative;border-radius:20px;overflow:hidden;box-shadow:0 20px 50px #08192355;border:1px solid #ffffff22}
+.hero-visual:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#102735b8)}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-visual span{position:absolute;z-index:1;left:17px;bottom:16px;background:#fff;color:#193247;border-radius:7px;padding:8px 11px;font-size:9px;font-weight:800;letter-spacing:.09em}
+.hero .search{margin-top:28px!important}
+@media(max-width:700px){
+ .hero{padding:30px 0 24px!important}
+ .hero-layout{grid-template-columns:1fr;gap:18px}
+ .hero h1{font-size:38px!important;margin:10px 0!important}
+ .hero p{font-size:12px!important;line-height:1.6!important}
+ .hero-tags{margin-top:13px!important}
+ .hero-visual{height:165px;border-radius:13px}
+ .hero-visual span{left:10px;bottom:10px;font-size:8px;padding:7px 9px}
+ .hero .search{margin-top:17px!important}
+}
+
 </style></head><body>
-<header style="background:#123d35!important"><div class="wrap nav"><div class="brand"><div class="logo">⌂</div><div>ПОСУТОЧНО <span style="color:#a8e3c8!important">ПОДОЛЬСК</span></div></div><a href="#owners">Сдать квартиру ↗</a></div></header>
-<section class="hero"><div class="wrap"><div class="eyebrow">Жильё напрямую от собственников</div><h1>Квартиры посуточно<br>в Подольске</h1><p>Выбирайте жильё, изучайте объявления и связывайтесь с владельцами напрямую. Без посредников.</p><div class="hero-tags"><span class="tag">Подольск</span><span class="tag">Климовск</span><span class="tag">От собственников</span></div><div class="search"><div class="field">Город<b>Подольск и рядом</b></div><label class="date-field">Заезд<input id="checkIn" type="date" aria-label="Дата заезда"></label><label class="date-field">Выезд<input id="checkOut" type="date" aria-label="Дата выезда"></label><button id="searchDates" type="button">Подобрать даты</button><p class="date-feedback" id="dateFeedback" role="status" aria-live="polite">Выберите даты поездки — наличие жилья уточняется у владельца.</p></div></div></section>
+<header><div class="wrap nav"><div class="brand"><div class="logo">⌂</div><div>ПОСУТОЧНО <span style="color:#a8e3c8!important">ПОДОЛЬСК</span></div></div><a href="#owners">Сдать квартиру ↗</a></div></header>
+<section class="hero"><div class="wrap"><div class="hero-layout"><div class="hero-copy"><div class="eyebrow">ПРОСТРАНСТВО ДЛЯ ВАШЕЙ ПОЕЗДКИ</div><h1>Найдите своё место<br>в Подольске</h1><p>Уютные квартиры для коротких поездок, отдыха и деловых встреч.</p><div class="hero-tags"><span class="tag">Подольск</span><span class="tag">Климовск</span><span class="tag">Без посредников</span></div></div><div class="hero-visual"><img src="https://images.pexels.com/photos/7019026/pexels-photo-7019026.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Иллюстрация современного интерьера"><span>ИДЕИ ДЛЯ ВАШЕЙ ПОЕЗДКИ</span></div></div><div class="search"><div class="field">Город<b>Подольск и рядом</b></div><label class="date-field">Заезд<input id="checkIn" type="date" aria-label="Дата заезда"></label><label class="date-field">Выезд<input id="checkOut" type="date" aria-label="Дата выезда"></label><button id="searchDates" type="button">Подобрать даты</button><p class="date-feedback" id="dateFeedback" role="status" aria-live="polite">Выберите даты поездки — наличие жилья уточняется у владельца.</p></div></div></section>
 <main class="wrap" id="catalog"><div class="heading"><h2>Каталог квартир</h2><span id="resultCount">20 вариантов для знакомства с сайтом</span></div>
 <div class="filters"><label>Район<select id="cityFilter"><option value="all">Все районы</option><option value="Подольск">Подольск</option><option value="Климовск">Климовск</option><option value="Львовский">Львовский</option></select></label><label>Комнаты<select id="roomFilter"><option value="all">Любое количество</option><option value="Студия">Студия</option><option value="1 комната">1 комната</option><option value="2 комнаты">2 комнаты</option></select></label><label>Цена за сутки<select id="priceFilter"><option value="all">Любая цена</option><option value="under3500">До 3 500 ₽</option><option value="3500-4500">3 500–4 500 ₽</option><option value="4500plus">От 4 500 ₽</option></select></label><label>Вместимость<select id="guestFilter"><option value="all">Любая</option><option value="2">От 2 гостей</option><option value="3">От 3 гостей</option><option value="4">От 4 гостей</option><option value="5">От 5 гостей</option></select></label><label>Сортировка<select id="sortFilter"><option value="default">По умолчанию</option><option value="asc">Сначала дешевле</option><option value="desc">Сначала дороже</option></select></label><button id="favoritesOnly" class="fav-toggle" type="button" aria-pressed="false">♡ Избранное <span id="favoriteCount">0</span></button><button id="requestFavorites" class="fav-toggle" type="button">Запросить выбранное в MAX ↗</button><button id="resetFilters" type="button">Сбросить</button></div>
 <div class="notice">Демонстрационная версия каталога: все 20 карточек показывают пример того, как будут выглядеть объявления. Фотографии — иллюстрации интерьеров, адреса и цены — примеры, а не реальные предложения. Бронирование пока недоступно. Когда собственники дадут согласие, примеры заменим их настоящими объявлениями.</div>\n<section class="how-it-works" aria-label="Как работает сервис"><article class="how-step"><span class="num">1</span><div><h3>Выберите интересующий вариант</h3><p>Сравните районы, цену, число комнат и вместимость. Добавьте понравившиеся карточки в избранное.</p></div></article><article class="how-step"><span class="num">2</span><div><h3>Отправьте запрос</h3><p>Через MAX можно написать администратору и указать, какие реальные варианты вам нужны.</p></div></article><article class="how-step"><span class="num">3</span><div><h3>Уточните условия</h3><p>Перед поездкой проверьте адрес, итоговую цену, свободные даты и условия напрямую с владельцем.</p></div></article></section><p class="how-caption">Сейчас каталог демонстрационный: карточки не являются доступными квартирами, а запрос через MAX не создаёт бронь.</p>
