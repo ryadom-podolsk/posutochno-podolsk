@@ -969,7 +969,7 @@ document.getElementById("ownerForm").addEventListener("submit", async function(e
   this.reset();clearPhotoPreviews();document.getElementById("photoHint").textContent="Добавьте до 5 фотографий в формате JPG, PNG или WebP.";
  }catch(error){
   console.error("Rental inquiry submission failed",error);
-  note.textContent="Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз. Если ошибка повторится, используйте контакт MAX.";
+  note.textContent="Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз немного позже.";
  }finally{
   submit.disabled=false;submit.innerHTML='Отправить заявку на проверку <span>→</span>';
  }
