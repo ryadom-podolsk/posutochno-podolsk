@@ -934,7 +934,7 @@ document.getElementById("ownerForm").addEventListener("submit", async function(e
  if(selectedPhotos.some(file=>!["image/jpeg","image/png","image/webp"].includes(file.type))){note.textContent="Поддерживаются только JPG, PNG и WebP.";return;}
  const f=new FormData(this);
  const roomValue=String(f.get("rooms")||"");
- const rooms=roomValue==="Студия"?0:(roomValue.startsWith("4")?4:Number((roomValue.match(/\\d+/)||[])[0]||0));
+ const rooms=roomValue==="Студия"?0:(roomValue.startsWith("4")?4:Number((roomValue.match(/\d+/)||[])[0]||0));
  const contactValue=String(f.get("contact")||"Телефон");
  const contact=contactValue==="MAX"?"max":(contactValue==="Телефон и MAX"?"max":"phone");
  const payload={
