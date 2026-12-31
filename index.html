@@ -626,6 +626,61 @@ body.menu-open{overflow:hidden}
 }
 @media(min-width:761px){.menu-backdrop,.mobile-menu{display:none!important}}
 
+
+/* Исправленный фирменный верх и более цельный hero-баннер */
+header .nav>.brand,
+header .nav>a.brand{
+ background:transparent!important;
+ color:#203747!important;
+ padding:0!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ max-width:none!important;
+ min-height:0!important;
+ display:flex!important;
+ align-items:center!important;
+ gap:11px!important;
+ text-decoration:none!important;
+}
+header .nav>.brand>div:last-child{color:#203747!important;font-size:16px!important;font-weight:800!important;letter-spacing:-.045em!important;line-height:1.02!important}
+header .nav>.brand span{display:block!important;color:#477c80!important;font-size:10px!important;font-weight:800!important;letter-spacing:.2em!important;margin-top:5px!important}
+header .nav>.brand .logo{background:#eaf1ee!important;color:#477c80!important;box-shadow:none!important}
+header .desktop-menu{margin-left:auto!important}
+header .header-actions{margin-left:18px!important}
+.hero{background:linear-gradient(135deg,#f7f5f0 0%,#f0f3ef 100%)!important;padding:42px 0 30px!important}
+.hero-layout{grid-template-columns:1fr 1fr!important;gap:34px!important}
+.hero-copy{padding:10px 0}
+.hero h1{max-width:570px!important;font-size:clamp(42px,5.1vw,62px)!important;line-height:1.02!important;letter-spacing:-.065em!important}
+.hero .eyebrow{display:flex;align-items:center;gap:9px}
+.hero .eyebrow:before{content:"";display:inline-block;width:25px;height:2px;background:#d98268;border-radius:2px}
+.hero-visual{height:345px!important;border-radius:20px!important;box-shadow:0 16px 40px #2037471c!important}
+.hero-visual:after{inset:55% 0 0!important;background:linear-gradient(transparent,#142e3bb0)!important}
+.hero-visual span{background:#fff!important;color:#203747!important;border-radius:7px!important;font-size:9px!important;letter-spacing:.09em!important}
+.hero .search{margin-top:24px!important}
+@media(max-width:760px){
+ header .nav>.brand,header .nav>a.brand{gap:9px!important}
+ header .nav>.brand>div:last-child{font-size:14px!important}
+ header .nav>.brand span{font-size:9px!important;letter-spacing:.17em!important}
+ header .nav>.brand .logo{width:37px!important;height:37px!important;flex-basis:37px!important;border-radius:12px!important}
+ header .header-actions{margin-left:auto!important}
+ .hero{padding:27px 0 22px!important}
+ .hero-layout{grid-template-columns:1fr!important;gap:15px!important}
+ .hero-copy{padding:0!important}
+ .hero .eyebrow{font-size:9px!important;letter-spacing:.15em!important}
+ .hero h1{font-size:36px!important;line-height:1.04!important;margin:10px 0!important;max-width:100%!important}
+ .hero p{font-size:13px!important;line-height:1.55!important}
+ .hero-tags{margin-top:12px!important}
+ .hero-visual{height:158px!important;border-radius:14px!important}
+ .hero-visual img{object-position:center 52%!important}
+ .hero-visual span{left:11px!important;bottom:11px!important;padding:7px 10px!important;font-size:8px!important}
+ .hero .search{margin-top:14px!important}
+}
+@media(max-width:390px){
+ .hero h1{font-size:33px!important}
+ .hero-visual{height:145px!important}
+}
+
 </style></head><body>
 <header><div class="wrap nav"><a class="brand" href="#top" aria-label="Посуточно Подольск — главная"><div class="logo">⌂</div><div>ПОСУТОЧНО <span>ПОДОЛЬСК</span></div></a><nav class="desktop-menu" aria-label="Главная навигация"><a href="#catalog">Квартиры</a><a href="#how">Как это работает</a><a href="#owners">Собственникам</a></nav><div class="header-actions"><a class="header-cta" href="#owners">Сдать квартиру <span aria-hidden="true">↗</span></a><button class="menu-toggle" id="menuToggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button></div></div></header>
 <div class="menu-backdrop" id="menuBackdrop" hidden></div><nav class="mobile-menu" id="mobileMenu" aria-label="Мобильная навигация" aria-hidden="true"><div class="mobile-menu-head"><strong>Меню</strong><button type="button" id="menuClose" aria-label="Закрыть меню">×</button></div><a href="#catalog"><span>01</span>Квартиры</a><a href="#catalog" data-menu-search><span>02</span>Поиск и фильтры</a><a href="#catalog" data-menu-favorites><span>03</span>Избранное <b id="menuFavoriteCount">0</b></a><a href="#how"><span>04</span>Как это работает</a><a href="#owners"><span>05</span>Сдать квартиру</a><p>Посуточно Подольск · Каталог жилья</p></nav>
