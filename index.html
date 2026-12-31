@@ -791,8 +791,8 @@ header .brand>div:last-child{min-width:0}
 <label class="wide photo-upload">Фотографии квартиры <input name="photos" id="ownerPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple aria-describedby="photoHint"><small id="photoHint">Добавьте до 5 фотографий. Перед отправкой можно проверить выбранные снимки ниже; в MAX их нужно будет прикрепить вручную.</small><div id="photoPreview" class="photo-preview" aria-live="polite"></div><span class="photo-limit">До 5 фото · JPG, PNG или WebP · до 8 МБ каждое</span></label>
 </div>
 <label class="consent"><input type="checkbox" name="consent" required><span>Я собственник квартиры или уполномочен размещать объявление и согласен передать эти данные для проверки и публикации.</span></label>
-<button class="submit-owner" type="submit">Подготовить заявку и открыть MAX <span>↗</span></button>
-<p class="form-note" id="formNote">После нажатия текст заявки скопируется, а MAX откроется отдельно. Вставьте текст в чат и прикрепите фотографии вручную. Ничего не публикуется без проверки и вашего согласия.</p>
+<button class="submit-owner" type="submit">Отправить заявку на проверку <span>→</span></button>
+<p class="form-note" id="formNote">Заявка будет сохранена для проверки администратором. Фотографии пока не загружаются — их нужно будет передать отдельно. Объявление не появится на сайте без проверки.</p>
 </form>
 </section>
 </main><footer><div class="wrap foot"><b>ПОСУТОЧНО ПОДОЛЬСК</b><span>Каталог посуточной аренды · Прямой контакт с владельцами</span></div></footer>
@@ -929,11 +929,50 @@ ownerPhotos.addEventListener("change", function(){
 document.getElementById("ownerForm").addEventListener("submit", async function(e){
  e.preventDefault();
  const selectedPhotos=Array.from(ownerPhotos.files);
- if(selectedPhotos.length>5){document.getElementById("formNote").textContent="Можно отправить не больше 5 фотографий.";return;}
- if(selectedPhotos.some(file=>!["image/jpeg","image/png","image/webp"].includes(file.type))){document.getElementById("formNote").textContent="Пожалуйста, выберите фото в формате JPG, PNG или WebP.";return;}
- const f=new FormData(this);const photos=selectedPhotos.length;
- const msg=["Заявка на размещение квартиры на сайте «Посуточно Подольск»","Имя: "+f.get("name"),"Телефон: "+f.get("phone"),"Город/район: "+f.get("district"),"Адрес: "+f.get("address"),"Комнаты: "+f.get("rooms"),"Цена за сутки: "+f.get("price")+" ₽","Гостей: "+f.get("guests"),"Связь: "+f.get("contact"),"Описание: "+(f.get("description")||"не указано"),"Фотографий выбрано: "+photos,"Названия файлов: "+(selectedPhotos.map(file=>file.name).join(", ")||"не добавлены"),"Подтверждаю, что имею право размещать это объявление."].join("\n");
- const note=document.getElementById("formNote");try{await navigator.clipboard.writeText(msg);note.textContent="Текст заявки скопирован. Вставьте его в открывшемся MAX и отправьте. Фотографии прикрепите отдельно.";window.open("https://max.ru/se1000001057_bot","_blank","noopener");}catch(err){note.textContent="Не удалось автоматически скопировать заявку. Скопируйте данные из формы и отправьте их через MAX.";window.open("https://max.ru/se1000001057_bot","_blank","noopener");}
+ const note=document.getElementById("formNote");
+ if(selectedPhotos.length>5){note.textContent="Можно добавить не больше 5 фотографий.";return;}
+ if(selectedPhotos.some(file=>!["image/jpeg","image/png","image/webp"].includes(file.type))){note.textContent="Поддерживаются только JPG, PNG и WebP.";return;}
+ const f=new FormData(this);
+ const roomValue=String(f.get("rooms")||"");
+ const rooms=roomValue==="Студия"?0:(roomValue.startsWith("4")?4:Number((roomValue.match(/\\d+/)||[])[0]||0));
+ const contactValue=String(f.get("contact")||"Телефон");
+ const contact=contactValue==="MAX"?"max":(contactValue==="Телефон и MAX"?"max":"phone");
+ const payload={
+  owner_name:String(f.get("name")||"").trim(),
+  phone:String(f.get("phone")||"").trim(),
+  city:String(f.get("district")||"").trim(),
+  address:String(f.get("address")||"").trim(),
+  rooms,
+  nightly_price:Number(f.get("price")),
+  guest_capacity:Number(f.get("guests")),
+  contact_method:contact,
+  description:String(f.get("description")||"").trim()||null,
+  photo_names:selectedPhotos.map(file=>file.name),
+  status:"pending"
+ };
+ const submit=this.querySelector('button[type="submit"]');
+ submit.disabled=true;submit.textContent="Отправляем заявку…";
+ note.textContent="Сохраняем заявку для проверки. Пожалуйста, не закрывайте страницу.";
+ try{
+  const response=await fetch("https://abwqkyvlcdnbpaslghma.supabase.co/rest/v1/rental_inquiries",{
+   method:"POST",
+   headers:{
+    "Content-Type":"application/json",
+    "apikey":"sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS",
+    "Authorization":"Bearer sb_publishable_iHMlkBfEmPjGjJNIRctdxw_1u92gjfS",
+    "Prefer":"return=minimal"
+   },
+   body:JSON.stringify(payload)
+  });
+  if(!response.ok){const detail=await response.text();throw new Error("HTTP "+response.status+" "+detail);}
+  note.textContent="Заявка принята и сохранена для проверки. Фотографии пока не переданы — администратор свяжется с вами по указанному телефону. Публикация возможна только после проверки.";
+  this.reset();clearPhotoPreviews();document.getElementById("photoHint").textContent="Добавьте до 5 фотографий в формате JPG, PNG или WebP.";
+ }catch(error){
+  console.error("Rental inquiry submission failed",error);
+  note.textContent="Не удалось отправить заявку. Проверьте интернет и попробуйте ещё раз. Если ошибка повторится, используйте контакт MAX.";
+ }finally{
+  submit.disabled=false;submit.innerHTML='Отправить заявку на проверку <span>→</span>';
+ }
 });
 
 const menuToggle=document.getElementById("menuToggle");
