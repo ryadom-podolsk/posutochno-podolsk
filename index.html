@@ -431,6 +431,126 @@ header .nav>a{background:#e47d5d!important;color:#fff!important}
  .hero .search{margin-top:17px!important}
 }
 
+
+/* FINAL DESIGN SYSTEM — Podolsk Stay */
+:root{--ink:#203747;--muted:#758187;--purple:#477c80;--purple2:#5e9294;--lav:#eaf1ee;--paper:#fff;--line:#e7e5df;--bg:#f7f5f0}
+body{background:#f7f5f0!important;color:#203747!important;font-family:Manrope,Arial,sans-serif!important}
+header{height:76px!important;background:#fff!important;border:0!important;box-shadow:0 1px 0 #e8e5de!important}
+header .nav{height:100%;display:flex;align-items:center}
+header .brand{gap:12px;color:#203747!important;font-size:17px!important;font-weight:800;letter-spacing:-.045em}
+header .brand>div:last-child{color:#203747!important;line-height:1.04}
+header .brand span{display:block;color:#477c80!important;font-size:10px!important;letter-spacing:.2em;margin-top:5px}
+header .logo{width:44px!important;height:44px!important;flex:0 0 44px;border-radius:14px!important;background:#eaf1ee!important;color:#477c80!important;box-shadow:none!important;font-size:23px!important}
+header .nav>a{background:#203747!important;color:#fff!important;border-radius:9px!important;padding:13px 19px!important;min-height:44px;font-size:11px!important;font-weight:800;letter-spacing:.01em}
+.hero{padding:48px 0 36px!important;background:#f7f5f0!important;color:#203747!important;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-190px;top:-250px;width:610px;height:610px;border-radius:50%;border:1px solid #477c801c;box-shadow:0 0 0 55px #477c8009,0 0 0 110px #477c8005;pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero-layout{grid-template-columns:1fr 1.05fr!important;gap:38px!important;align-items:center!important}
+.hero .eyebrow{color:#477c80!important;font-size:10px!important;letter-spacing:.2em!important;font-weight:800}
+.hero h1{font-size:clamp(42px,5.3vw,66px)!important;line-height:1.01!important;letter-spacing:-.07em!important;color:#203747!important;margin:17px 0 15px!important;max-width:620px}
+.hero p{font-size:15px!important;line-height:1.7!important;color:#6b787d!important;max-width:490px}
+.hero-tags{margin-top:22px!important;gap:8px!important}
+.hero .tag{background:#fff!important;border:1px solid #e6e5df!important;color:#4b6469!important;border-radius:7px!important;padding:9px 12px!important;font-size:10px!important}
+.hero-visual{height:365px!important;position:relative;border-radius:18px!important;overflow:hidden;box-shadow:0 18px 45px #20374720!important;border:0!important}
+.hero-visual:after{inset:45% 0 0!important;background:linear-gradient(transparent,#172e3bc9)!important}
+.hero-visual img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-visual span{left:18px!important;bottom:18px!important;background:#fff!important;color:#203747!important;border-radius:6px!important;padding:9px 12px!important;font-size:9px!important;letter-spacing:.1em!important}
+.search{max-width:1000px!important;margin-top:30px!important;padding:12px!important;display:grid!important;grid-template-columns:1.15fr 1fr 1fr auto!important;gap:8px!important;background:#fff!important;border:1px solid #e8e5de!important;border-radius:14px!important;box-shadow:0 12px 35px #2037470d!important}
+.search .field,.search .date-field{min-width:0!important;border:1px solid #eceae4!important;border-radius:9px!important;background:#fbfaf7!important;padding:10px 13px!important;color:#7a8588!important;font-size:10px!important}
+.search b{color:#203747!important;font-size:13px!important;margin-top:4px}
+.search .date-field input{font-size:12px!important;color:#203747!important;font-family:Manrope!important}
+.search button{background:#d98268!important;color:#fff!important;border-radius:9px!important;padding:15px 20px!important;font-size:12px!important;font-weight:800!important}
+.search .date-feedback{grid-column:1/-1!important;padding:2px 4px 0!important;color:#899196!important;font-size:10px!important}
+main{padding:45px 0 70px!important}
+.heading{margin-bottom:20px!important;align-items:center!important}
+.heading h2{font-size:30px!important;letter-spacing:-.055em!important;color:#203747!important}
+.heading span{font-size:11px!important;color:#7b878b!important}
+.notice{background:#fff!important;border:1px solid #e8e5de!important;color:#746d61!important;border-radius:10px!important}
+.grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+.card{background:#fff!important;border:1px solid #e9e7e1!important;border-radius:15px!important;box-shadow:0 5px 18px #2037470a!important;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #20374714!important}
+.photo{height:225px!important;background:#e8e9e4!important}
+.photo img{transition:transform .4s}.card:hover .photo img{transform:scale(1.025)}
+.photo-label{background:#203747df!important;color:#fff!important;border:0!important;border-radius:5px!important;padding:7px 10px!important;font-size:8px!important;letter-spacing:.08em!important}
+.favorite-btn{width:38px!important;height:38px!important;background:#fff!important;color:#718087!important;box-shadow:0 2px 9px #2037471c!important}
+.favorite-btn.active{color:#d95f67!important}
+.cardbody{padding:17px!important}
+.cardbody h3{font-size:16px!important;letter-spacing:-.025em!important;line-height:1.4!important;min-height:43px!important;color:#203747!important}
+.location{font-size:12px!important;color:#7a8589!important}
+.price{font-size:23px!important;color:#203747!important;letter-spacing:-.04em!important}
+.price small{color:#7b878b!important}
+.spec{background:#edf2ef!important;color:#52666b!important;border-radius:6px!important;font-size:10px!important}
+.status{background:#fff3ed!important;border:1px solid #f1ddd4!important;color:#a7654e!important;border-radius:6px!important}
+.detail-button,.cardbody a{background:#477c80!important;color:#fff!important;border-radius:9px!important;padding:13px!important;font-size:11px!important}
+.detail-button:hover,.cardbody a:hover{background:#345f64!important}
+.filters{background:#fff!important;border:1px solid #e9e7e1!important;border-radius:13px!important;padding:14px!important}
+.filters select{background:#fbfaf7!important;border:1px solid #e7e7e1!important;border-radius:8px!important}
+.filters button,.fav-toggle{background:#eaf1ee!important;color:#477c80!important;border:1px solid #dce8e3!important;border-radius:8px!important}
+.bottom{background:#203747!important;border-radius:16px!important}
+.bottom a{background:#d98268!important;color:#fff!important}
+.owner-intro{background:#203747!important;border-radius:16px!important}
+.owner-intro .eyebrow{color:#a9d2d0!important}
+.owner-steps b{background:#d98268!important;color:#fff!important}
+.owner-form{background:#fff!important;border:1px solid #e9e7e1!important;border-radius:16px!important;box-shadow:0 5px 18px #2037470a!important}
+.owner-form label{color:#435760!important}
+.owner-form input:not([type=checkbox]),.owner-form select,.owner-form textarea{background:#fbfaf7!important;border-color:#e5e7e1!important;border-radius:8px!important}
+.owner-form input:focus,.owner-form select:focus,.owner-form textarea:focus{border-color:#6fa6ae!important}
+.photo-upload{background:#fafbf8!important;border-color:#cbdcda!important}
+.photo-limit{background:#eaf1ee!important;color:#477c80!important}
+.submit-owner{background:#477c80!important;border-radius:9px!important}
+.consent input{accent-color:#477c80!important}
+.modal-panel{border-radius:16px!important}
+.modal-copy h2{letter-spacing:-.04em!important;color:#203747!important}
+.modal-price{color:#203747!important}
+.amenities span{background:#edf2ef!important;color:#52666b!important}
+.conditions div{background:#fafbf8!important;border-color:#e7e9e3!important}
+.calendar-days .chosen{background:#477c80!important;border-color:#477c80!important}
+.gallery-thumb.selected{border-color:#477c80!important}
+footer{background:#172d3a!important}.foot{color:#c3d0d1!important}
+@media(max-width:850px){.hero-layout{grid-template-columns:1fr 1fr!important;gap:22px!important}.hero-visual{height:300px!important}.grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:700px){.hero-layout{grid-template-columns:1fr!important;gap:16px!important}.hero-visual{height:190px!important}}
+@media(max-width:560px){
+ .wrap{width:calc(100% - 28px)!important}
+ header{height:66px!important}
+ header .brand{font-size:13px!important;gap:8px!important}
+ header .brand span{font-size:9px!important;margin-top:3px!important}
+ header .logo{width:36px!important;height:36px!important;flex-basis:36px!important;border-radius:11px!important;font-size:19px!important}
+ header .nav>a{max-width:116px!important;min-height:37px!important;padding:8px 10px!important;font-size:9px!important;border-radius:8px!important}
+ .hero{padding:31px 0 25px!important}
+ .hero h1{font-size:38px!important;line-height:1.03!important;letter-spacing:-.06em!important;margin:11px 0!important}
+ .hero p{font-size:12px!important;line-height:1.6!important}
+ .hero-tags{margin-top:13px!important;gap:6px!important}
+ .hero .tag{font-size:9px!important;padding:7px 9px!important}
+ .hero-visual{height:175px!important;border-radius:12px!important}
+ .hero-visual span{left:10px!important;bottom:10px!important;font-size:8px!important;padding:7px 9px!important}
+ .search{margin-top:17px!important;padding:9px!important;grid-template-columns:1fr 1fr!important;gap:7px!important;border-radius:12px!important}
+ .search .field{grid-column:1/-1!important}
+ .search .field,.search .date-field{padding:8px 9px!important;min-height:54px!important}
+ .search .date-field input{font-size:12px!important;margin-top:4px!important}
+ .search button{grid-column:1/-1!important;padding:12px!important}
+ .search .date-feedback{font-size:9px!important}
+ main{padding:30px 0 48px!important}
+ .heading h2{font-size:24px!important}
+ .grid{grid-template-columns:1fr 1fr!important;gap:10px!important}
+ .photo{height:145px!important}
+ .card{border-radius:12px!important}
+ .cardbody{padding:11px!important}
+ .cardbody h3{font-size:13px!important;min-height:36px!important}
+ .location{font-size:10px!important}
+ .price{font-size:18px!important}
+ .price small{font-size:8px!important}
+ .specs{gap:5px!important;margin:8px 0!important}
+ .spec{font-size:8px!important;padding:5px 6px!important}
+ .status{font-size:8px!important;padding:5px 6px!important}
+ .cardbody p{font-size:10px!important;line-height:1.5!important}
+ .detail-button{font-size:10px!important;padding:10px 6px!important}
+ .owner-section{gap:12px!important}
+ .owner-intro{padding:19px!important}
+ .owner-intro h2{font-size:24px!important}
+ .owner-form{padding:14px!important}
+ .bottom{padding:20px!important}
+}
+
 </style></head><body>
 <header><div class="wrap nav"><div class="brand"><div class="logo">⌂</div><div>ПОСУТОЧНО <span style="color:#a8e3c8!important">ПОДОЛЬСК</span></div></div><a href="#owners">Сдать квартиру ↗</a></div></header>
 <section class="hero"><div class="wrap"><div class="hero-layout"><div class="hero-copy"><div class="eyebrow">ПРОСТРАНСТВО ДЛЯ ВАШЕЙ ПОЕЗДКИ</div><h1>Найдите своё место<br>в Подольске</h1><p>Уютные квартиры для коротких поездок, отдыха и деловых встреч.</p><div class="hero-tags"><span class="tag">Подольск</span><span class="tag">Климовск</span><span class="tag">Без посредников</span></div></div><div class="hero-visual"><img src="https://images.pexels.com/photos/7019026/pexels-photo-7019026.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1" alt="Иллюстрация современного интерьера"><span>ИДЕИ ДЛЯ ВАШЕЙ ПОЕЗДКИ</span></div></div><div class="search"><div class="field">Город<b>Подольск и рядом</b></div><label class="date-field">Заезд<input id="checkIn" type="date" aria-label="Дата заезда"></label><label class="date-field">Выезд<input id="checkOut" type="date" aria-label="Дата выезда"></label><button id="searchDates" type="button">Подобрать даты</button><p class="date-feedback" id="dateFeedback" role="status" aria-live="polite">Выберите даты поездки — наличие жилья уточняется у владельца.</p></div></div></section>
